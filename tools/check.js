@@ -1,7 +1,24 @@
+import { studyDemo } from '../domain/study-demo.js';
 import assert from 'node:assert/strict';
 import { demo } from '../domain/demo.js';
 import { run } from '../domain/run.js';
 const checks = {
+  light_point_equivalence() {
+    const x=studyDemo(); x.study.lights=[{...x.lamp,radius:0,samples:1}]; x.study.screens=[]; const a=run(x); delete x.study; assert.deepEqual(a.rgb,run(x).rgb);
+  },
+  light_blocked() {
+    const x=studyDemo(); x.study.screens=[{bounds:[-100,-100,100,100],depth:1,transmission:0}]; const o=run(x); assert.ok(o.study.stats.every(s=>s.blocked===s.rays)); assert.ok(o.rgb.every(v=>v===o.rgb[0]));
+  },
+  light_layering() {
+    const x=studyDemo(); x.study.screens=[{bounds:[-100,-100,100,100],depth:1,transmission:.5},{bounds:[-100,-100,100,100],depth:2,transmission:.5}]; const o=run(x); assert.ok(o.study.stats.every(s=>Math.abs(s.delivered/s.incident-.25)<1e-10));
+  },
+  light_energy() {
+    const x=studyDemo(); const o=run(x); assert.ok(o.rgb.every((v,i)=>v<=o.study.unobstructed[i])); assert.ok(o.rgb.some((v,i)=>v<o.study.unobstructed[i]));
+  },
+  light_budget() {
+    const x=studyDemo(); x.receiver.width=240; x.receiver.height=160; x.receiver.samples=3; x.study.lights=Array.from({length:4},()=>({...x.lamp,radius:1,samples:5})); assert.throws(()=>run(x),/预算/);
+  },
+
   coverage() {
     const x=demo();
     const y=run(x);

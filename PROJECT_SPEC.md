@@ -22,3 +22,15 @@
 - 输出大小与接收面一致。参见 `node tools/check.js dimensions`。
 
 自动化测试套件暂缓，随仓提供有界的生产流程检查命令。
+
+## 多灯半影及透射遮挡
+
+各面光源按确定性等面积采样分摊功率；每条光路穿过彩窗并依深度累乘轴对齐遮挡面的透射率。线性能量相加后仅叠加一次环境光，最后统一编码。结果包含未遮挡参照、光源能量及遮挡统计，采样量有上限。单点光源回归原渲染。
+
+页面点击“载入进阶示例”，也可从 `GET /api/vitrail-cast/study-demo` 获取配置，再交由原计算接口。`study` 为可选参数。
+
+- 点光源与旧渲染逐像素一致。参见 `node tools/check.js light_point_equivalence`。
+- 完全遮挡只留下环境光。参见 `node tools/check.js light_blocked`。
+- 透明遮挡沿深度叠乘。参见 `node tools/check.js light_layering`。
+- 分项能量和无遮挡参照一致。参见 `node tools/check.js light_energy`。
+- 合成采样成本有界。参见 `node tools/check.js light_budget`。

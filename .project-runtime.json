@@ -51,6 +51,26 @@
     {
       "workflow_id": "dimensions",
       "command": "node tools/check.js dimensions"
+    },
+    {
+      "workflow_id": "light_point_equivalence",
+      "command": "node tools/check.js light_point_equivalence"
+    },
+    {
+      "workflow_id": "light_blocked",
+      "command": "node tools/check.js light_blocked"
+    },
+    {
+      "workflow_id": "light_layering",
+      "command": "node tools/check.js light_layering"
+    },
+    {
+      "workflow_id": "light_energy",
+      "command": "node tools/check.js light_energy"
+    },
+    {
+      "workflow_id": "light_budget",
+      "command": "node tools/check.js light_budget"
     }
   ]
 }

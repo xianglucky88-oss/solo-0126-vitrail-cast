@@ -7,7 +7,8 @@ export function mount(ui, read, submit) {
     const current = read();
     if (!current) return;
     const scene = structuredClone(current.input);
-    scene.lamp.position[0] = Math.min(100, scene.lamp.position[0] + 0.5);
+    const lamp = scene.study?.lights[0] ?? scene.lamp;
+    lamp.position[0] = Math.min(100, lamp.position[0] + 0.5);
     submit(scene);
   });
   ui.controls.append(button);

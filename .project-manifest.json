@@ -159,6 +159,75 @@
         "convex",
         "framing"
       ]
+    },
+    {
+      "id": "area-samples",
+      "path": "domain/area-samples.js",
+      "responsibility": "参与点光源与旧渲染逐像素一致",
+      "used_by": [
+        "light_point_equivalence",
+        "light_budget"
+      ]
+    },
+    {
+      "id": "light-channel",
+      "path": "domain/light-channel.js",
+      "responsibility": "参与点光源与旧渲染逐像素一致",
+      "used_by": [
+        "light_point_equivalence",
+        "light_blocked",
+        "light_layering",
+        "light_energy"
+      ]
+    },
+    {
+      "id": "area-raster",
+      "path": "domain/area-raster.js",
+      "responsibility": "参与点光源与旧渲染逐像素一致",
+      "used_by": [
+        "light_point_equivalence",
+        "light_blocked",
+        "light_energy",
+        "light_budget"
+      ]
+    },
+    {
+      "id": "light-accumulator",
+      "path": "domain/light-accumulator.js",
+      "responsibility": "参与点光源与旧渲染逐像素一致",
+      "used_by": [
+        "light_point_equivalence",
+        "light_blocked",
+        "light_layering",
+        "light_energy"
+      ]
+    },
+    {
+      "id": "screen-ray",
+      "path": "domain/screen-ray.js",
+      "responsibility": "参与完全遮挡只留下环境光",
+      "used_by": [
+        "light_blocked",
+        "light_layering"
+      ]
+    },
+    {
+      "id": "light-study-input",
+      "path": "domain/light-study-input.js",
+      "responsibility": "参与透明遮挡沿深度叠乘",
+      "used_by": [
+        "light_layering",
+        "light_budget"
+      ]
+    },
+    {
+      "id": "study",
+      "path": "domain/study.js",
+      "responsibility": "参与分项能量和无遮挡参照一致",
+      "used_by": [
+        "light_energy",
+        "light_budget"
+      ]
     }
   ],
   "workflows": [
@@ -341,6 +410,96 @@
         "subpixels",
         "raster"
       ]
+    },
+    {
+      "id": "light_point_equivalence",
+      "name": "点光源与旧渲染逐像素一致",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "点光源与旧渲染逐像素一致",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js light_point_equivalence",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 area-samples、light-channel、area-raster、light-accumulator 核对点光源与旧渲染逐像素一致"
+      ],
+      "module_ids": [
+        "area-samples",
+        "light-channel",
+        "area-raster",
+        "light-accumulator"
+      ]
+    },
+    {
+      "id": "light_blocked",
+      "name": "完全遮挡只留下环境光",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "完全遮挡只留下环境光",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js light_blocked",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 screen-ray、light-channel、light-accumulator、area-raster 核对完全遮挡只留下环境光"
+      ],
+      "module_ids": [
+        "screen-ray",
+        "light-channel",
+        "light-accumulator",
+        "area-raster"
+      ]
+    },
+    {
+      "id": "light_layering",
+      "name": "透明遮挡沿深度叠乘",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "透明遮挡沿深度叠乘",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js light_layering",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 light-study-input、screen-ray、light-channel、light-accumulator 核对透明遮挡沿深度叠乘"
+      ],
+      "module_ids": [
+        "light-study-input",
+        "screen-ray",
+        "light-channel",
+        "light-accumulator"
+      ]
+    },
+    {
+      "id": "light_energy",
+      "name": "分项能量和无遮挡参照一致",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "分项能量和无遮挡参照一致",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js light_energy",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 light-channel、light-accumulator、area-raster、study 核对分项能量和无遮挡参照一致"
+      ],
+      "module_ids": [
+        "light-channel",
+        "light-accumulator",
+        "area-raster",
+        "study"
+      ]
+    },
+    {
+      "id": "light_budget",
+      "name": "合成采样成本有界",
+      "entry": "进阶示例 JSON / POST 计算接口",
+      "success": "合成采样成本有界",
+      "failure": "拒绝越界输入或领域算例不满足约束",
+      "verification": "node tools/check.js light_budget",
+      "steps": [
+        "以进阶示例进入 run",
+        "使用 light-study-input、area-samples、area-raster、study 核对合成采样成本有界"
+      ],
+      "module_ids": [
+        "light-study-input",
+        "area-samples",
+        "area-raster",
+        "study"
+      ]
     }
   ],
   "complexity": {
@@ -394,6 +553,31 @@
         "id": "dimensions",
         "workflow_id": "dimensions",
         "description": "输出大小与接收面一致"
+      },
+      {
+        "id": "light_point_equivalence",
+        "workflow_id": "light_point_equivalence",
+        "description": "点光源与旧渲染逐像素一致"
+      },
+      {
+        "id": "light_blocked",
+        "workflow_id": "light_blocked",
+        "description": "完全遮挡只留下环境光"
+      },
+      {
+        "id": "light_layering",
+        "workflow_id": "light_layering",
+        "description": "透明遮挡沿深度叠乘"
+      },
+      {
+        "id": "light_energy",
+        "workflow_id": "light_energy",
+        "description": "分项能量和无遮挡参照一致"
+      },
+      {
+        "id": "light_budget",
+        "workflow_id": "light_budget",
+        "description": "合成采样成本有界"
       }
     ]
   }
