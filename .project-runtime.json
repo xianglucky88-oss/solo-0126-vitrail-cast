@@ -1,0 +1,56 @@
+{
+  "project_shape": "fullstack",
+  "language": "JavaScript",
+  "platforms": [
+    "Linux"
+  ],
+  "runtime": "Node.js 20+",
+  "source_extensions": [
+    ".js"
+  ],
+  "build_command": "npm run build",
+  "run_command": "npm start",
+  "testing": "deferred",
+  "workflow_checks": [
+    {
+      "workflow_id": "coverage",
+      "command": "node tools/check.js coverage"
+    },
+    {
+      "workflow_id": "lead",
+      "command": "node tools/check.js lead"
+    },
+    {
+      "workflow_id": "projection",
+      "command": "node tools/check.js projection"
+    },
+    {
+      "workflow_id": "zero",
+      "command": "node tools/check.js zero"
+    },
+    {
+      "workflow_id": "convex",
+      "command": "node tools/check.js convex"
+    },
+    {
+      "workflow_id": "plane",
+      "command": "node tools/check.js plane"
+    },
+    {
+      "workflow_id": "framing",
+      "command": "node tools/check.js framing"
+    },
+    {
+      "workflow_id": "filtering",
+      "command": "node tools/check.js filtering"
+    },
+    {
+      "workflow_id": "quality",
+      "command": "node tools/check.js quality"
+    },
+    {
+      "workflow_id": "dimensions",
+      "command": "node tools/check.js dimensions"
+    }
+  ]
+}

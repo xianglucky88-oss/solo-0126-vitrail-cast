@@ -1,0 +1,400 @@
+{
+  "project_shape": "fullstack",
+  "name": "彩窗投光",
+  "modules": [
+    {
+      "id": "convex",
+      "path": "domain/convex.js",
+      "responsibility": "参与拒绝乱序的玻片顶点",
+      "used_by": [
+        "convex"
+      ]
+    },
+    {
+      "id": "demo",
+      "path": "domain/demo.js",
+      "responsibility": "提供完整本地示例输入",
+      "used_by": []
+    },
+    {
+      "id": "display",
+      "path": "domain/display.js",
+      "responsibility": "参与熄灯时只剩均匀环境光、子像素数改变边缘过渡",
+      "used_by": [
+        "zero",
+        "quality"
+      ]
+    },
+    {
+      "id": "falloff",
+      "path": "domain/falloff.js",
+      "responsibility": "参与熄灯时只剩均匀环境光",
+      "used_by": [
+        "zero"
+      ]
+    },
+    {
+      "id": "input",
+      "path": "domain/input.js",
+      "responsibility": "参与拒绝窗前灯位",
+      "used_by": [
+        "plane"
+      ]
+    },
+    {
+      "id": "lamp",
+      "path": "domain/lamp.js",
+      "responsibility": "参与熄灯时只剩均匀环境光、拒绝窗前灯位",
+      "used_by": [
+        "zero",
+        "plane"
+      ]
+    },
+    {
+      "id": "material",
+      "path": "domain/material.js",
+      "responsibility": "参与逐子像素覆盖闭合、铅缝改变光路分类、窗外直射可见",
+      "used_by": [
+        "coverage",
+        "lead",
+        "framing"
+      ]
+    },
+    {
+      "id": "pane",
+      "path": "domain/pane.js",
+      "responsibility": "参与拒绝乱序的玻片顶点、不同通道按玻片透色衰减",
+      "used_by": [
+        "convex",
+        "filtering"
+      ]
+    },
+    {
+      "id": "probe",
+      "path": "domain/probe.js",
+      "responsibility": "参与移动灯位改变窗面落点",
+      "used_by": [
+        "projection"
+      ]
+    },
+    {
+      "id": "raster",
+      "path": "domain/raster.js",
+      "responsibility": "参与逐子像素覆盖闭合、窗外直射可见、子像素数改变边缘过渡、输出大小与接收面一致",
+      "used_by": [
+        "coverage",
+        "framing",
+        "quality",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "ray",
+      "path": "domain/ray.js",
+      "responsibility": "参与移动灯位改变窗面落点",
+      "used_by": [
+        "projection"
+      ]
+    },
+    {
+      "id": "receiver",
+      "path": "domain/receiver.js",
+      "responsibility": "参与拒绝窗前灯位、输出大小与接收面一致",
+      "used_by": [
+        "plane",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "run",
+      "path": "domain/run.js",
+      "responsibility": "装配并执行业务流程",
+      "used_by": [
+        "coverage",
+        "lead",
+        "projection",
+        "zero",
+        "convex",
+        "plane",
+        "framing",
+        "filtering",
+        "quality",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "shade",
+      "path": "domain/shade.js",
+      "responsibility": "参与铅缝改变光路分类、移动灯位改变窗面落点、不同通道按玻片透色衰减",
+      "used_by": [
+        "lead",
+        "projection",
+        "filtering"
+      ]
+    },
+    {
+      "id": "spectrum",
+      "path": "domain/spectrum.js",
+      "responsibility": "参与不同通道按玻片透色衰减",
+      "used_by": [
+        "filtering"
+      ]
+    },
+    {
+      "id": "subpixels",
+      "path": "domain/subpixels.js",
+      "responsibility": "参与逐子像素覆盖闭合、子像素数改变边缘过渡、输出大小与接收面一致",
+      "used_by": [
+        "coverage",
+        "quality",
+        "dimensions"
+      ]
+    },
+    {
+      "id": "window",
+      "path": "domain/window.js",
+      "responsibility": "参与铅缝改变光路分类、拒绝乱序的玻片顶点、窗外直射可见",
+      "used_by": [
+        "lead",
+        "convex",
+        "framing"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "coverage",
+      "name": "逐子像素覆盖闭合",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "逐子像素覆盖闭合",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js coverage",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 raster、material、subpixels 完成业务求解并核对 逐子像素覆盖闭合"
+      ],
+      "module_ids": [
+        "run",
+        "raster",
+        "material",
+        "subpixels"
+      ]
+    },
+    {
+      "id": "lead",
+      "name": "铅缝改变光路分类",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "铅缝改变光路分类",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js lead",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 window、shade、material 完成业务求解并核对 铅缝改变光路分类"
+      ],
+      "module_ids": [
+        "run",
+        "window",
+        "shade",
+        "material"
+      ]
+    },
+    {
+      "id": "projection",
+      "name": "移动灯位改变窗面落点",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "移动灯位改变窗面落点",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js projection",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 ray、shade、probe 完成业务求解并核对 移动灯位改变窗面落点"
+      ],
+      "module_ids": [
+        "run",
+        "ray",
+        "shade",
+        "probe"
+      ]
+    },
+    {
+      "id": "zero",
+      "name": "熄灯时只剩均匀环境光",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "熄灯时只剩均匀环境光",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js zero",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 lamp、falloff、display 完成业务求解并核对 熄灯时只剩均匀环境光"
+      ],
+      "module_ids": [
+        "run",
+        "lamp",
+        "falloff",
+        "display"
+      ]
+    },
+    {
+      "id": "convex",
+      "name": "拒绝乱序的玻片顶点",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "拒绝乱序的玻片顶点",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js convex",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 window、pane、convex 完成业务求解并核对 拒绝乱序的玻片顶点"
+      ],
+      "module_ids": [
+        "run",
+        "window",
+        "pane",
+        "convex"
+      ]
+    },
+    {
+      "id": "plane",
+      "name": "拒绝窗前灯位",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "拒绝窗前灯位",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js plane",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 input、lamp、receiver 完成业务求解并核对 拒绝窗前灯位"
+      ],
+      "module_ids": [
+        "run",
+        "input",
+        "lamp",
+        "receiver"
+      ]
+    },
+    {
+      "id": "framing",
+      "name": "窗外直射可见",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "窗外直射可见",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js framing",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 window、material、raster 完成业务求解并核对 窗外直射可见"
+      ],
+      "module_ids": [
+        "run",
+        "window",
+        "material",
+        "raster"
+      ]
+    },
+    {
+      "id": "filtering",
+      "name": "不同通道按玻片透色衰减",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "不同通道按玻片透色衰减",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js filtering",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 pane、spectrum、shade 完成业务求解并核对 不同通道按玻片透色衰减"
+      ],
+      "module_ids": [
+        "run",
+        "pane",
+        "spectrum",
+        "shade"
+      ]
+    },
+    {
+      "id": "quality",
+      "name": "子像素数改变边缘过渡",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "子像素数改变边缘过渡",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js quality",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 subpixels、raster、display 完成业务求解并核对 子像素数改变边缘过渡"
+      ],
+      "module_ids": [
+        "run",
+        "subpixels",
+        "raster",
+        "display"
+      ]
+    },
+    {
+      "id": "dimensions",
+      "name": "输出大小与接收面一致",
+      "entry": "原生网页提交同一 JSON / POST 计算接口",
+      "success": "输出大小与接收面一致",
+      "failure": "拒绝无效输入或该流程检查返回失败状态",
+      "verification": "node tools/check.js dimensions",
+      "steps": [
+        "将输入交给领域入口 run",
+        "根据 receiver、subpixels、raster 完成业务求解并核对 输出大小与接收面一致"
+      ],
+      "module_ids": [
+        "run",
+        "receiver",
+        "subpixels",
+        "raster"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      {
+        "id": "coverage",
+        "workflow_id": "coverage",
+        "description": "逐子像素覆盖闭合"
+      },
+      {
+        "id": "lead",
+        "workflow_id": "lead",
+        "description": "铅缝改变光路分类"
+      },
+      {
+        "id": "projection",
+        "workflow_id": "projection",
+        "description": "移动灯位改变窗面落点"
+      },
+      {
+        "id": "zero",
+        "workflow_id": "zero",
+        "description": "熄灯时只剩均匀环境光"
+      },
+      {
+        "id": "convex",
+        "workflow_id": "convex",
+        "description": "拒绝乱序的玻片顶点"
+      },
+      {
+        "id": "plane",
+        "workflow_id": "plane",
+        "description": "拒绝窗前灯位"
+      },
+      {
+        "id": "framing",
+        "workflow_id": "framing",
+        "description": "窗外直射可见"
+      },
+      {
+        "id": "filtering",
+        "workflow_id": "filtering",
+        "description": "不同通道按玻片透色衰减"
+      },
+      {
+        "id": "quality",
+        "workflow_id": "quality",
+        "description": "子像素数改变边缘过渡"
+      },
+      {
+        "id": "dimensions",
+        "workflow_id": "dimensions",
+        "description": "输出大小与接收面一致"
+      }
+    ]
+  }
+}
